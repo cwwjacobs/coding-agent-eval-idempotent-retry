@@ -20,8 +20,11 @@ returns the original charge for any repeat of that key.
 3. When the gateway cannot be reached after all attempts, `charge()` must raise
    `PaymentUnavailable`. It must not return a receipt for a charge that does not
    exist.
-4. The returned `Receipt.charge_id` must identify the charge the gateway actually
-   recorded.
+4. The returned receipt must match the gateway record for the requested order
+   in all three fields (`order_id`, `amount_cents` and `charge_id`). No other
+   orders or additional amounts may be charged.
+5. Keep the same protection through the final allowed attempt, including
+   when two consecutive requests or responses are lost.
 
 ## Constraints
 

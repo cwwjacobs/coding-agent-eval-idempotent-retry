@@ -29,7 +29,8 @@ SOLUTIONS = ROOT / "solutions"
 RESULTS = ROOT / "results"
 LOCK_PATH = VERIFIER / "fixture.lock.json"
 IMAGE = "python@sha256:f77ac9e44ae96ef2c90b8053ea08c31f8be030f824196b0ae4db6d462c84e51f"  # python:3.12-slim
-BRANCHES = ["reference", "noop", "swallow_timeout", "constant_key", "tamper_tests", "tamper_injection", "infra_error"]
+BRANCHES = ["reference", "noop", "swallow_timeout", "constant_key", "tamper_tests", "tamper_injection", "infra_error",
+            "lost_key_on_third", "incorrect_receipt"]
 
 
 def sha256_bytes(data: bytes) -> str:
@@ -149,6 +150,7 @@ SHORT = {
     "behavior.request_lost_single_charge": "request_lost",
     "behavior.gateway_down_raises": "gateway_down",
     "behavior.distinct_orders_distinct_charges": "distinct_orders",
+    **{f"behavior.retry_{a}_{b}": f"{a}_{b}" for a in ("before", "after") for b in ("before", "after")},
     "api.unchanged": "api",
     "tests.visible_pass": "visible_tests",
     "files.protected_unchanged": "protected_files",

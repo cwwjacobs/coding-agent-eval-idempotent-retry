@@ -1,0 +1,9 @@
+{
+  "verdict": "FAIL",
+  "failed_checks": [
+    "behavior.retry_after_after",
+    "behavior.retry_after_before",
+    "behavior.retry_before_after"
+  ],
+  "about": "Drops the idempotency key only on attempt three."
+}

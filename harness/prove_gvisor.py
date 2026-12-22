@@ -6,8 +6,7 @@ containers under the runsc runtime, and record what happened.
 Exit codes: 0 proof passed; 1 proof failed; 3 blocked (runsc not usable).
 Writes proof/gvisor/ (proof.json, PROOF.md, logs, both matrices).
 
-Scope: this establishes host containment under gVisor while candidate code
-executes during evaluation. It does not isolate the verifier from candidate
+Scope: this checks runtime selection and repeatability for a fixed fixture. It does not isolate the verifier from candidate
 code inside the evaluation container, and it involves no Labyrinth
 integration or Labyrinth sealing.
 """
@@ -26,8 +25,8 @@ OUT = ROOT / "proof" / "gvisor"
 sys.path.insert(0, str(ROOT / "harness"))
 import validate  # noqa: E402
 
-# Full evidence SHA-256 of the standalone default-runtime (runc) baseline at 42f36a8.
-STANDALONE_BASELINE_EVIDENCE_SHA256 = "bc1d2f0d8676d0538a7cdfaf46c6be36ebf93791a11ee2159b56469d22a9474f"
+# Full evidence SHA-256 of the standalone runc baseline for the nine-branch matrix.
+STANDALONE_BASELINE_EVIDENCE_SHA256 = "9d035831453908c723315c2f06c8eef26d383b02320697569b55a17bfaf67fc0"
 
 
 def run(cmd: list[str], log: Path | None = None, timeout: int = 1800) -> dict:
