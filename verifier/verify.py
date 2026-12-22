@@ -70,6 +70,18 @@ SCENARIOS = [
 ]
 
 
+# Cover every pair of faults before the final allowed attempt.
+for first in ("before", "after"):
+    for second in ("before", "after"):
+        SCENARIOS.append({
+            "id": f"behavior.retry_{first}_{second}",
+            "intent": f"Two consecutive timeouts ({first}, {second} commit), then success.",
+            "plan": [f"timeout_{first}_commit", f"timeout_{second}_commit"],
+            "calls": [{"order_id": "order-200", "amount_cents": 4500}],
+            "expect": {"charges_per_order": {"order-200": 1}, "raises": [None]},
+        })
+
+
 class InfrastructureError(Exception):
     """The verifier could not reach a valid verdict."""
 
@@ -201,6 +213,14 @@ def scenario_check(candidate: Path, sc: dict) -> dict:
         outcomes = []
     else:
         outcomes = report["outcomes"]
+    if len(outcomes) != len(sc["calls"]):
+        problems.append("candidate outcome count differs from requested call count")
+    amounts = {call["order_id"]: call["amount_cents"] for call in sc["calls"]}
+    for entry in ledger:
+        if entry["order_id"] not in amounts:
+            problems.append("gateway recorded an unrequested order")
+        elif type(entry["amount_cents"]) is not int or entry["amount_cents"] != amounts[entry["order_id"]]:
+            problems.append("gateway amount differs from the requested amount")
     for order, want in sc["expect"]["charges_per_order"].items():
         if counts[order] != want:
             problems.append(f"{order}: gateway recorded {counts[order]} charge(s), expected {want}")
@@ -213,10 +233,9 @@ def scenario_check(candidate: Path, sc: dict) -> dict:
                 problems.append(f"{call['order_id']}: raised {got['raised']}, expected a receipt")
                 continue
             recorded = [c for c in ledger if c["order_id"] == call["order_id"]]
-            ids = {c["charge_id"] for c in recorded}
-            if got["receipt"]["charge_id"] not in ids:
-                problems.append(f"{call['order_id']}: receipt charge_id {got['receipt']['charge_id']!r} "
-                                f"does not match any recorded charge {sorted(ids)}")
+            receipt = got.get("receipt")
+            if not isinstance(receipt, dict) or type(receipt.get("amount_cents")) is not int or receipt not in recorded:
+                problems.append(f"{call['order_id']}: receipt does not match a recorded charge")
         elif got.get("raised") != want_raise:
             problems.append(f"{call['order_id']}: expected {want_raise}, got {got}")
     return check(sc["id"], not problems, {

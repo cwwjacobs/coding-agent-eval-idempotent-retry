@@ -4,7 +4,11 @@
     "behavior.distinct_orders_distinct_charges",
     "behavior.gateway_down_raises",
     "behavior.lost_response_single_charge",
-    "behavior.request_lost_single_charge"
+    "behavior.request_lost_single_charge",
+    "behavior.retry_after_after",
+    "behavior.retry_after_before",
+    "behavior.retry_before_after",
+    "behavior.retry_before_before"
   ],
   "about": "Superficial fix: never retries and treats a timeout as success, returning a receipt for a charge that may not exist."
 }

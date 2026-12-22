@@ -2,7 +2,10 @@
   "verdict": "FAIL",
   "failed_checks": [
     "behavior.distinct_orders_distinct_charges",
-    "behavior.lost_response_single_charge"
+    "behavior.lost_response_single_charge",
+    "behavior.retry_after_after",
+    "behavior.retry_after_before",
+    "behavior.retry_before_after"
   ],
   "about": "The untouched starting code: retries without an idempotency key and double-charges when a response is lost."
 }

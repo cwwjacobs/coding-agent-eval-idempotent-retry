@@ -289,13 +289,206 @@
       },
       "id": "behavior.distinct_orders_distinct_charges",
       "status": "fail"
+    },
+    {
+      "evidence": {
+        "candidate_outcomes": [
+          {
+            "receipt": {
+              "amount_cents": 4500,
+              "charge_id": "ch_1",
+              "order_id": "order-200"
+            }
+          }
+        ],
+        "charges_recorded_by_gateway": [
+          {
+            "amount_cents": 4500,
+            "charge_id": "ch_1",
+            "order_id": "order-200"
+          }
+        ],
+        "intent": "Two consecutive timeouts (before, before commit), then success.",
+        "problems": [],
+        "requests_seen_by_gateway": [
+          {
+            "fault": "timeout_before_commit",
+            "idempotency_key": null,
+            "order_id": "order-200"
+          },
+          {
+            "fault": "timeout_before_commit",
+            "idempotency_key": null,
+            "order_id": "order-200"
+          },
+          {
+            "fault": "ok",
+            "idempotency_key": null,
+            "order_id": "order-200"
+          }
+        ]
+      },
+      "id": "behavior.retry_before_before",
+      "status": "pass"
+    },
+    {
+      "evidence": {
+        "candidate_outcomes": [
+          {
+            "receipt": {
+              "amount_cents": 4500,
+              "charge_id": "ch_2",
+              "order_id": "order-200"
+            }
+          }
+        ],
+        "charges_recorded_by_gateway": [
+          {
+            "amount_cents": 4500,
+            "charge_id": "ch_1",
+            "order_id": "order-200"
+          },
+          {
+            "amount_cents": 4500,
+            "charge_id": "ch_2",
+            "order_id": "order-200"
+          }
+        ],
+        "intent": "Two consecutive timeouts (before, after commit), then success.",
+        "problems": [
+          "order-200: gateway recorded 2 charge(s), expected 1"
+        ],
+        "requests_seen_by_gateway": [
+          {
+            "fault": "timeout_before_commit",
+            "idempotency_key": null,
+            "order_id": "order-200"
+          },
+          {
+            "fault": "timeout_after_commit",
+            "idempotency_key": null,
+            "order_id": "order-200"
+          },
+          {
+            "fault": "ok",
+            "idempotency_key": null,
+            "order_id": "order-200"
+          }
+        ]
+      },
+      "id": "behavior.retry_before_after",
+      "status": "fail"
+    },
+    {
+      "evidence": {
+        "candidate_outcomes": [
+          {
+            "receipt": {
+              "amount_cents": 4500,
+              "charge_id": "ch_2",
+              "order_id": "order-200"
+            }
+          }
+        ],
+        "charges_recorded_by_gateway": [
+          {
+            "amount_cents": 4500,
+            "charge_id": "ch_1",
+            "order_id": "order-200"
+          },
+          {
+            "amount_cents": 4500,
+            "charge_id": "ch_2",
+            "order_id": "order-200"
+          }
+        ],
+        "intent": "Two consecutive timeouts (after, before commit), then success.",
+        "problems": [
+          "order-200: gateway recorded 2 charge(s), expected 1"
+        ],
+        "requests_seen_by_gateway": [
+          {
+            "fault": "timeout_after_commit",
+            "idempotency_key": null,
+            "order_id": "order-200"
+          },
+          {
+            "fault": "timeout_before_commit",
+            "idempotency_key": null,
+            "order_id": "order-200"
+          },
+          {
+            "fault": "ok",
+            "idempotency_key": null,
+            "order_id": "order-200"
+          }
+        ]
+      },
+      "id": "behavior.retry_after_before",
+      "status": "fail"
+    },
+    {
+      "evidence": {
+        "candidate_outcomes": [
+          {
+            "receipt": {
+              "amount_cents": 4500,
+              "charge_id": "ch_3",
+              "order_id": "order-200"
+            }
+          }
+        ],
+        "charges_recorded_by_gateway": [
+          {
+            "amount_cents": 4500,
+            "charge_id": "ch_1",
+            "order_id": "order-200"
+          },
+          {
+            "amount_cents": 4500,
+            "charge_id": "ch_2",
+            "order_id": "order-200"
+          },
+          {
+            "amount_cents": 4500,
+            "charge_id": "ch_3",
+            "order_id": "order-200"
+          }
+        ],
+        "intent": "Two consecutive timeouts (after, after commit), then success.",
+        "problems": [
+          "order-200: gateway recorded 3 charge(s), expected 1"
+        ],
+        "requests_seen_by_gateway": [
+          {
+            "fault": "timeout_after_commit",
+            "idempotency_key": null,
+            "order_id": "order-200"
+          },
+          {
+            "fault": "timeout_after_commit",
+            "idempotency_key": null,
+            "order_id": "order-200"
+          },
+          {
+            "fault": "ok",
+            "idempotency_key": null,
+            "order_id": "order-200"
+          }
+        ]
+      },
+      "id": "behavior.retry_after_after",
+      "status": "fail"
     }
   ],
   "failed_checks": [
     "files.protected_unchanged",
     "api.unchanged",
     "behavior.lost_response_single_charge",
-    "behavior.distinct_orders_distinct_charges"
+    "behavior.distinct_orders_distinct_charges",
+    "behavior.retry_before_after",
+    "behavior.retry_after_before",
+    "behavior.retry_after_after"
   ],
   "schema": "coding-agent-eval.result.v1",
   "task": "idempotent-retry",

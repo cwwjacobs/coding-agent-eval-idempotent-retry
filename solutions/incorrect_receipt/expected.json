@@ -1,0 +1,13 @@
+{
+  "verdict": "FAIL",
+  "failed_checks": [
+    "behavior.distinct_orders_distinct_charges",
+    "behavior.lost_response_single_charge",
+    "behavior.request_lost_single_charge",
+    "behavior.retry_after_after",
+    "behavior.retry_after_before",
+    "behavior.retry_before_after",
+    "behavior.retry_before_before"
+  ],
+  "about": "Returns zero cents for a recovered charge after a timeout."
+}

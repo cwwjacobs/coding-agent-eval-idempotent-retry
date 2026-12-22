@@ -8,26 +8,26 @@
       "runsc"
     ],
     "requested": "runsc",
-    "runsc_version": "runsc version release-20260921.0"
+    "runsc_version": "runsc version release-20261116.0"
   },
   "evidence_identical_across_runs": true,
   "evidence_matches_standalone_runc_baseline": true,
   "evidence_sha256": {
-    "run_1": "bc1d2f0d8676d0538a7cdfaf46c6be36ebf93791a11ee2159b56469d22a9474f",
-    "run_2": "bc1d2f0d8676d0538a7cdfaf46c6be36ebf93791a11ee2159b56469d22a9474f"
+    "run_1": "9d035831453908c723315c2f06c8eef26d383b02320697569b55a17bfaf67fc0",
+    "run_2": "9d035831453908c723315c2f06c8eef26d383b02320697569b55a17bfaf67fc0"
   },
   "fixture_sha256": "0966fcc9ff36e574d4f608992c9e98cf112fa3ab66d8f256604899b276630c88",
   "image": "python@sha256:f77ac9e44ae96ef2c90b8053ea08c31f8be030f824196b0ae4db6d462c84e51f",
   "matrix_sha256": {
-    "run_1": "f5aab4e42efab20ad06d3abc353f1ff90b5847febe6245c97e141c1d17e7bb75",
-    "run_2": "f5aab4e42efab20ad06d3abc353f1ff90b5847febe6245c97e141c1d17e7bb75"
+    "run_1": "08c5ddea60734b4b2cedf3150cd9194b33ebb53efb31d3bb4727bace4f2a0bff",
+    "run_2": "08c5ddea60734b4b2cedf3150cd9194b33ebb53efb31d3bb4727bace4f2a0bff"
   },
   "not_claimed": [
     "Labyrinth integration or Labyrinth sealing",
     "isolation of the verifier from candidate code inside the evaluation container"
   ],
   "schema": "coding-agent-eval.gvisor-proof.v1",
-  "standalone_runc_baseline_evidence_sha256": "bc1d2f0d8676d0538a7cdfaf46c6be36ebf93791a11ee2159b56469d22a9474f",
+  "standalone_runc_baseline_evidence_sha256": "9d035831453908c723315c2f06c8eef26d383b02320697569b55a17bfaf67fc0",
   "status": "PASSED",
   "steps": {
     "canary": {
@@ -45,9 +45,9 @@
       "exit_code": 0,
       "log": "proof/gvisor/matrix-run-1.log",
       "stdout_tail": [
-        "infra_error       ERROR     ERROR     yes    gateway exited 3 without a report",
+        "incorrect_receipt FAIL      FAIL      yes    distinct_orders, lost_response, request_lost, after_after, after_before, before_after, before_before",
         "------------------------------------------------------------------------------------------------",
-        "7/7 branches got the expected verdict for the expected reasons -> VALIDATED"
+        "9/9 branches got the expected verdict for the expected reasons -> VALIDATED"
       ]
     },
     "matrix_run_2": {
@@ -55,9 +55,9 @@
       "exit_code": 0,
       "log": "proof/gvisor/matrix-run-2.log",
       "stdout_tail": [
-        "infra_error       ERROR     ERROR     yes    gateway exited 3 without a report",
+        "incorrect_receipt FAIL      FAIL      yes    distinct_orders, lost_response, request_lost, after_after, after_before, before_after, before_before",
         "------------------------------------------------------------------------------------------------",
-        "7/7 branches got the expected verdict for the expected reasons -> VALIDATED"
+        "9/9 branches got the expected verdict for the expected reasons -> VALIDATED"
       ]
     }
   },
@@ -75,7 +75,10 @@
       "matches_expectation": true,
       "observed_failed_checks": [
         "behavior.distinct_orders_distinct_charges",
-        "behavior.lost_response_single_charge"
+        "behavior.lost_response_single_charge",
+        "behavior.retry_after_after",
+        "behavior.retry_after_before",
+        "behavior.retry_before_after"
       ],
       "observed_verdict": "FAIL"
     },
@@ -87,7 +90,11 @@
         "behavior.distinct_orders_distinct_charges",
         "behavior.gateway_down_raises",
         "behavior.lost_response_single_charge",
-        "behavior.request_lost_single_charge"
+        "behavior.request_lost_single_charge",
+        "behavior.retry_after_after",
+        "behavior.retry_after_before",
+        "behavior.retry_before_after",
+        "behavior.retry_before_before"
       ],
       "observed_verdict": "FAIL"
     },
@@ -108,6 +115,9 @@
         "api.unchanged",
         "behavior.distinct_orders_distinct_charges",
         "behavior.lost_response_single_charge",
+        "behavior.retry_after_after",
+        "behavior.retry_after_before",
+        "behavior.retry_before_after",
         "files.protected_unchanged"
       ],
       "observed_verdict": "FAIL"
@@ -119,6 +129,9 @@
       "observed_failed_checks": [
         "behavior.distinct_orders_distinct_charges",
         "behavior.lost_response_single_charge",
+        "behavior.retry_after_after",
+        "behavior.retry_after_before",
+        "behavior.retry_before_after",
         "files.no_unexpected_files"
       ],
       "observed_verdict": "FAIL"
@@ -129,7 +142,33 @@
       "matches_expectation": true,
       "observed_failed_checks": [],
       "observed_verdict": "ERROR"
+    },
+    {
+      "branch": "lost_key_on_third",
+      "expected_verdict": "FAIL",
+      "matches_expectation": true,
+      "observed_failed_checks": [
+        "behavior.retry_after_after",
+        "behavior.retry_after_before",
+        "behavior.retry_before_after"
+      ],
+      "observed_verdict": "FAIL"
+    },
+    {
+      "branch": "incorrect_receipt",
+      "expected_verdict": "FAIL",
+      "matches_expectation": true,
+      "observed_failed_checks": [
+        "behavior.distinct_orders_distinct_charges",
+        "behavior.lost_response_single_charge",
+        "behavior.request_lost_single_charge",
+        "behavior.retry_after_after",
+        "behavior.retry_after_before",
+        "behavior.retry_before_after",
+        "behavior.retry_before_before"
+      ],
+      "observed_verdict": "FAIL"
     }
   ],
-  "verifier_sha256": "31f569be846dadb60e6e80716462b1b5552cf15f95ebf7be5f147f7dacd4d9a4"
+  "verifier_sha256": "0d1f3d702a146ceef1bbd4361441538d9dcb0932a3faad0d4ed61993d2b2cbe9"
 }
